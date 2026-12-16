@@ -4,9 +4,9 @@ name: Build Clivord APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
+    paths:
+      - 'Clivord-Android-GitHub-Project.zip'
+      - '.github/workflows/build-apk.yml'
 
 jobs:
   build:
@@ -31,12 +31,18 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Extract project ZIP
+        run: |
+          unzip -q Clivord-Android-GitHub-Project.zip -d extracted
+          test -f extracted/Clivord/app/build.gradle
+
       - name: Build APK
+        working-directory: extracted/Clivord
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Clivord-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Clivord-APK
+          path: extracted/Clivord/app/build/outputs/apk/debug/app-debug.apk
           
