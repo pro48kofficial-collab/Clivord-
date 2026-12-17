@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract Clivord ZIP
         run: |
-          unzip -q Clivord-Android-GitHub-Project-v3.zip -d source
+          unzip -q Clivord-Android-GitHub-Project-v4.zip -d source
           test -d source/Clivord
           cd source/Clivord
           ls -la
